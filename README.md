@@ -60,19 +60,26 @@ sees it with viewing-angle cosine ≥ *X* (`coverage_cos>=0.00` is plain "any ra
 ## Repository layout
 
 ```
-geomvp/            core library
-  planner.py            two-stage curvature-seeded NBV planner (CLI + run_pipeline)
-  baseline.py           dual-ring baseline rig
-  compare_methods.py    equal-budget comparison on a single mesh
-experiments/            scripts that produce the paper's results
-  run_study.py          planner variants, ablations and baselines over a dataset
-  run_fixed_budgets.py  Fibonacci / FPS at fixed camera counts
-  batch_compare.py      three-way comparison over many meshes (CSV + Excel)
-  analyze_study.py      paired tests, TOST equivalence, tables and plots
-  summarise.py          per-class aggregation of batch_compare output
-results/                CSVs from the paper's runs (see results/README.md)
-demo/                   interactive Streamlit app + static page builder
-docs/index.html         standalone interactive page (GitHub Pages ready)
+.
+├── geomvp/                    # Core library
+│   ├── planner.py             # Two-stage curvature-seeded NBV planner (CLI + run_pipeline)
+│   ├── baseline.py            # Dual-ring baseline rig
+│   └── compare_methods.py     # Equal-budget comparison on a single mesh
+│
+├── experiments/               # Scripts to reproduce the paper's results
+│   ├── run_study.py           # Planner variants, ablations and baselines over a dataset
+│   ├── run_fixed_budgets.py   # Fibonacci / FPS at fixed camera counts
+│   ├── batch_compare.py       # Three-way comparison over multiple meshes (CSV + Excel)
+│   ├── analyze_study.py       # Paired tests, TOST equivalence, tables and plots
+│   └── summarise.py           # Per-class aggregation of batch comparison results
+│
+├── results/                   # CSVs from the paper's experimental runs
+│   └── README.md              # Description of experimental results
+│
+├── demo/                      # Interactive Streamlit app and static page builder
+│
+└── docs/
+    └── index.html             # Standalone interactive page (GitHub Pages ready)
 ```
 
 ## Installation
