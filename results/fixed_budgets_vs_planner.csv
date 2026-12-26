@@ -1,0 +1,8 @@
+planner_variant,mean_cams,cos>=0.00,cos>=0.40,cos>=0.60,cos>=0.70,"cos>=0.60 - fibonacci(fixed,interp)","cos>=0.70 - fibonacci(fixed,interp)","cos>=0.60 - fps(fixed,interp)","cos>=0.70 - fps(fixed,interp)"
+proposed_full,16.16,75.34,72.77,68.9,64.48,-0.62,-3.32,-0.65,-2.91
+proposed_tau_flipped,19.91,76.12,73.86,70.39,66.34,-0.37,-2.85,-0.35,-2.81
+proposed_floor_protected,27.78,76.23,73.92,70.67,67.31,-1.48,-3.56,-1.45,-3.41
+seeds_only,33.61,75.52,73.52,72.01,70.49,-0.84,-1.14,-0.66,-0.98
+ablation_stage1_only,46.63,78.76,77.32,75.19,73.71,1.14,0.81,1.24,0.89
+proposed_area_floor,47.9,78.84,77.45,76.14,75.36,2.0,2.36,2.09,2.43
+ablation_no_pruning,56.75,78.99,77.6,76.21,75.36,1.67,1.8,1.75,1.92
