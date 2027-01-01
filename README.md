@@ -15,11 +15,9 @@
 </p>
 
 <p align="center">
-  <!-- ARXIV 1 of 2: once the ID is out, replace the next line with:
-  <a href="https://arxiv.org/abs/ARXIV_ID"><img alt="arXiv" src="https://img.shields.io/badge/arXiv-ARXIV_ID-b31b1b?logo=arxiv&logoColor=white"></a>
-  -->
-  <img alt="arXiv: coming soon" src="https://img.shields.io/badge/arXiv-coming%20soon-b31b1b?logo=arxiv&logoColor=white">
-  <a href="poster/GeoMVP_Poster_IRIS2027.pdf"><img alt="Poster PDF" src="https://img.shields.io/badge/poster-PDF-0f766e"></a>
+  
+  <a href="https://arxiv.org/submit/8622026/view"><img alt="arXiv" src="https://img.shields.io/badge/arXiv-ARXIV_ID-b31b1b?logo=arxiv&logoColor=white"></a>
+ 
   <img alt="IRIS 2027" src="https://img.shields.io/badge/IRIS%202027-poster%20presentation-1e3a8a">
   <img alt="Code: coming soon" src="https://img.shields.io/badge/code-coming%20soon-64748b">
 </p>
@@ -30,12 +28,8 @@ If you already have the 3D model of a part, you can decide where the cameras go 
 <table>
   <tr>
     <td align="center" width="50%">
-      <!-- ARXIV 2 of 2: once the ID is out, replace the next two lines with:
-      <a href="https://arxiv.org/abs/ARXIV_ID"><img src="assets/paper_thumbnail.png" height="340" alt="First pages of the GeoMVP paper"></a><br>
-      <a href="https://arxiv.org/abs/ARXIV_ID"><b>Read the paper on arXiv</b></a>
-      -->
-      <img src="assets/paper_thumbnail.png" height="340" alt="First pages of the GeoMVP paper"><br>
-      <b>Paper</b> (arXiv link coming soon)
+      <a href="https://arxiv.org/submit/8622026/view"><img src="assets/paper_thumbnail.png" height="340" alt="First pages of the GeoMVP paper"></a><br>
+      <a href="https://arxiv.org/submit/8622026/view"><b>Read the paper on arXiv</b></a>
     </td>
     <td align="center" width="50%">
       <a href="poster/GeoMVP_Poster_IRIS2027.pdf"><img src="assets/poster_thumbnail.png" height="340" alt="GeoMVP poster for IRIS 2027"></a><br>
