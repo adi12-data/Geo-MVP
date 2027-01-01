@@ -8,19 +8,31 @@
   <b>Aditya Khandelwal</b><sup>3</sup>
   <br>
   <sub>
-    <sup>1</sup> Chennai Mathematical Institute &nbsp;
+    <sup>1</sup> Chennai Mathematical Institute, Chennai &nbsp;
     <sup>2</sup> Indian Institute of Science, Bengaluru &nbsp;
-    <sup>3</sup> Datakulture, Sedin Technologies
+    <sup>3</sup> Datakulture, Sedin Technologies Pvt. Ltd., Chennai
   </sub>
 </p>
 
 <p align="center">
-  
-  <a href="https://arxiv.org/submit/8622026/view"><img alt="arXiv" src="https://img.shields.io/badge/arXiv-ARXIV_ID-b31b1b?logo=arxiv&logoColor=white"></a>
- 
-  <img alt="IRIS 2027" src="https://img.shields.io/badge/IRIS%202027-poster%20presentation-1e3a8a">
-  <img alt="Code: coming soon" src="https://img.shields.io/badge/code-coming%20soon-64748b">
+  <a href="https://arxiv.org/submit/8622026/view">
+    <img alt="arXiv" src="https://img.shields.io/badge/arXiv-Preprint-b31b1b?logo=arxiv&logoColor=white">
+  </a>
+  <a href="https://iris.shaastra.org/">
+    <img alt="IRIS 2027" src="https://img.shields.io/badge/IRIS%202027-Poster%20Presentation-1e3a8a">
+  </a>
+  <img alt="Springer LNEE" src="https://img.shields.io/badge/Springer%20LNEE-Under%20Review-orange">
+  <img alt="Code" src="https://img.shields.io/badge/Code-Coming%20Soon-64748b?logo=github&logoColor=white">
 </p>
+
+<p align="center">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&logoColor=white">
+  <img alt="License" src="https://img.shields.io/badge/License-MIT-green">
+  <img alt="Open3D" src="https://img.shields.io/badge/Open3D-Ray%20Casting-blue">
+  <img alt="Demo" src="https://img.shields.io/badge/Demo-Streamlit-ff4b4b?logo=streamlit&logoColor=white">
+  <img alt="Dataset" src="https://img.shields.io/badge/Dataset-ModelNet40-orange">
+</p>
+
 
 If you already have the 3D model of a part, you can decide where the cameras go before you install any of them. GeoMVP takes a mesh and picks a small set of views that covers its surface and sees it close to head-on.
 
