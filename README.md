@@ -124,7 +124,7 @@ The planner and the experiment scripts aren't here yet. We'll add them with setu
 ## Citation
 
 ```bibtex
-@misc{chakraborty2027geomvp,
+@misc{kundu2027geomvp,
   title  = {GeoMVP: Geometry-Guided Model-Based View Planning for 3D Surface Coverage},
   author = {Chakraborty, Arkaprabha and Kundu, Soumyajoy and Khandelwal, Aditya},
   year   = {2027},
@@ -134,4 +134,4 @@ The planner and the experiment scripts aren't here yet. We'll add them with setu
 
 ## Contact
 
-Questions are welcome: open an issue, or write to arkaprabhac.mds2025@cmi.ac.in.
+Questions are welcome: open an issue, or write to soumyajoyku1@iisc.ac.in.
