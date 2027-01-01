@@ -30,7 +30,9 @@
   <img alt="License" src="https://img.shields.io/badge/License-MIT-green">
   <img alt="Open3D" src="https://img.shields.io/badge/Open3D-Ray%20Casting-blue">
   <img alt="Demo" src="https://img.shields.io/badge/Demo-Streamlit-ff4b4b?logo=streamlit&logoColor=white">
+  <a href="https://modelnet.cs.princeton.edu/#">
   <img alt="Dataset" src="https://img.shields.io/badge/Dataset-ModelNet40-orange">
+  </a>
 </p>
 
 
