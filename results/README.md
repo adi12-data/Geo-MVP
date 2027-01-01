@@ -1,6 +1,11 @@
 # Results
 
-Raw outputs of the experiments reported in the paper. Coverage values are percentages of
+> **These files are not the paper's final numbers.** They cover the first 10 meshes of each
+> ModelNet40 class. The paper uses a random sample of 10 per class (seed 42), so the averages
+> differ: GeoMVP (`proposed_area_floor`) has 47.9 cameras and 75.4% coverage at cos ≥ 0.70 here,
+> against 48.6 cameras and 76.7% in the paper.
+
+Raw outputs of our experiments. The scripts named below aren't released yet. Coverage values are percentages of
 (significant) mesh-triangle area; `coverage_cos>=X` means a triangle counts as covered only if
 some camera sees it with viewing-angle cosine of at least X.
 
