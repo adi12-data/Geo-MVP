@@ -1,149 +1,137 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="GeoMVP" width="720">
+  <img src="assets/banner.png" width="100%" alt="GeoMVP: Geometry-Guided Model-Based View Planning for 3D Surface Coverage">
 </p>
 
 <p align="center">
-  <b>Plan a small set of camera views that see the whole surface of a 3D mesh, and see it well.</b><br>
-  Open source · MIT · runs on your computer, CPU only
+  <b>Arkaprabha Chakraborty</b><sup>1</sup> &nbsp;&nbsp;
+  <b>Soumyajoy Kundu</b><sup>2</sup> &nbsp;&nbsp;
+  <b>Aditya Khandelwal</b><sup>3</sup>
+  <br>
+  <sub>
+    <sup>1</sup> Chennai Mathematical Institute, Chennai &nbsp;
+    <sup>2</sup> Indian Institute of Science, Bengaluru &nbsp;
+    <sup>3</sup> Datakulture, Sedin Technologies Pvt. Ltd., Chennai
+  </sub>
 </p>
 
 <p align="center">
-  <a href="#method-in-brief">Method</a> ·
-  <a href="#reproducing-the-papers-results">Reproduce</a> ·
-  <a href="results/README.md">Results</a> ·
+  <a href="https://arxiv.org/submit/8622026/view">
+    <img alt="arXiv" src="https://img.shields.io/badge/arXiv-Preprint-b31b1b?logo=arxiv&logoColor=white">
+  </a>
+  <a href="https://iris.shaastra.org/">
+    <img alt="IRIS 2027" src="https://img.shields.io/badge/IRIS%202027-Poster%20Presentation-1e3a8a">
+  </a>
+  <img alt="Springer LNEE" src="https://img.shields.io/badge/Springer%20LNEE-Under%20Review-orange">
+  <img alt="Code" src="https://img.shields.io/badge/Code-Coming%20Soon-64748b?logo=github&logoColor=white">
 </p>
 
 <p align="center">
-  <img alt="python" src="https://img.shields.io/badge/python-3.10%2B-3776ab?logo=python&logoColor=white">
-  <img alt="license" src="https://img.shields.io/badge/license-MIT-green">
-  <img alt="open3d" src="https://img.shields.io/badge/Open3D-ray%20casting-blue">
-  <img alt="demo" src="https://img.shields.io/badge/demo-Streamlit-ff4b4b?logo=streamlit&logoColor=white">
-  <img alt="dataset" src="https://img.shields.io/badge/dataset-ModelNet40-orange">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&logoColor=white">
+  <img alt="License" src="https://img.shields.io/badge/License-MIT-green">
+  <img alt="Open3D" src="https://img.shields.io/badge/Open3D-Ray%20Casting-blue">
+  <img alt="Demo" src="https://img.shields.io/badge/Demo-Streamlit-ff4b4b?logo=streamlit&logoColor=white">
+  <a href="https://modelnet.cs.princeton.edu/#">
+  <img alt="Dataset" src="https://img.shields.io/badge/Dataset-ModelNet40-orange">
+  </a>
 </p>
 
 
-> Companion code for the paper **"GeoMVP: Geometry-Guided Model-Based View Planning for 3D Surface Coverage"**. All results in `results/` can be regenerated with the scripts in `experiments/`.
+If you already have the 3D model of a part, you can decide where the cameras go before you install any of them. GeoMVP takes a mesh and picks a small set of views that covers its surface and sees it close to head-on.
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://arxiv.org/submit/8622026/view"><img src="assets/paper_thumbnail.png" height="340" alt="First pages of the GeoMVP paper"></a><br>
+      <a href="https://arxiv.org/submit/8622026/view"><b>Read the paper on arXiv</b></a>
+    </td>
+    <td align="center" width="50%">
+      <a href="poster/GeoMVP_Poster_IRIS2027.pdf"><img src="assets/poster_thumbnail.png" height="340" alt="GeoMVP poster for IRIS 2027"></a><br>
+      <a href="poster/GeoMVP_Poster_IRIS2027.pdf"><b>See the poster</b></a>
+    </td>
+  </tr>
+</table>
+</div>
+
+## Same number of cameras, better angles
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/figures/fig1_uniform_sampling.png" alt="A cup surrounded by 27 evenly spread cameras. Part of the inside is orange, seen only at a grazing angle."></td>
+    <td width="50%"><img src="assets/figures/fig2_geomvp.png" alt="The same cup with 27 cameras placed by GeoMVP. The whole surface is green, seen at a good angle."></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Evenly spread (Fibonacci sphere)</b><br>90.0% of the surface seen well</td>
+    <td align="center"><b>GeoMVP</b><br>100.0% of the surface seen well</td>
+  </tr>
+</table>
+
+"Seen well" means a viewing-angle cosine of at least 0.70, so the camera is within about 45° of the surface normal. This is one example mesh with 27 cameras each. Averages over 400 meshes are [below](#results).
+
+## How it works
 
 <p align="center">
-  <img src="docs/preview_plan.png" alt="Planned cameras on a sample mesh" width="46%">
-  <img src="docs/preview_results.png" alt="Coverage vs camera budget" width="52%">
+  <img src="assets/figures/fig7_pipeline_diagram.png" width="100%" alt="The four steps of GeoMVP: seeding, two greedy stages, pruning, and the final camera set">
 </p>
 
-Given a 3D mesh, the planner chooses a compact set of camera poses so that as much surface as
-possible is seen **from a good viewing angle**, then compares against fixed-rig baselines
-(Fibonacci sphere, farthest-point sampling, dual-ring, random sphere, six orthographic views).
+1. **Seed.** Start with 26 views on a sphere, plus up to 8 near places where the mesh bends most.
+2. **Cover.** Add the view with the largest gain until 90% of the area is seen at cos θ ≥ 0.40.
+3. **Refine.** Go back to patches that are covered but not yet seen well, and raise the bar to cos θ ≥ 0.70.
+4. **Prune.** Drop views that overlap too much, as long as the covered area stays above a floor.
 
-**Highlights**
-- 🎯 Curvature-guided seeding plus a two-stage next-best-view loop (coverage first, then quality)
-- ✂️ Backward-elimination pruning to drop redundant cameras
-- ⚖️ One shared ray-casting evaluator for every method, so comparisons are apples-to-apples
-- 🧪 Ablations, fixed-budget curves and paired/equivalence statistics included
-- 🖱️ Interactive 3D demo, no GPU or desktop window required
+## Results
 
----
+Share of the surface seen at each viewing-angle threshold, averaged over 400 ModelNet40 meshes. Every method uses the same number of cameras on each mesh, except the two rings (rounded up to an even number) and the fixed six-view rig.
 
-## Method in brief
+| Method | Cameras | Seen at all | cos θ ≥ 0.40 | cos θ ≥ 0.60 | cos θ ≥ 0.70 |
+|:--|--:|--:|--:|--:|--:|
+| **GeoMVP** | **48.6** | **80.0** | **78.8** | **77.5** | **76.7** |
+| Fibonacci sphere | 48.6 | 78.5 | 76.7 | 75.1 | 73.9 |
+| Farthest-point sampling | 48.6 | 78.6 | 76.6 | 75.0 | 73.6 |
+| Random sphere | 48.6 | 78.2 | 75.9 | 73.5 | 71.5 |
+| Dual ring, ±30° | 49.2 | 77.0 | 73.8 | 68.7 | 63.2 |
+| Six views, fixed | 6.0 | 66.5 | 58.5 | 55.7 | 53.1 |
+| Dual ring, ±60° | 49.2 | 75.2 | 66.9 | 48.3 | 37.3 |
 
-1. **Curvature-guided seeding** — initial cameras are placed from an axis/diagonal grid plus
-   locally sampled views weighted by vertex curvature.
-2. **Stage 1: coverage loop** — greedy next-best-view steps until a target fraction of surface
-   area is seen above a cheap viewing-angle bar (`coverage_cos_threshold`).
-3. **Stage 2: quality loop** — more NBV steps that push already-seen area above a stricter
-   viewing-angle bar (`quality_cos_threshold`).
-4. **Backward-elimination pruning** — removes redundant cameras without dropping coverage below
-   what Stages 1–2 achieved.
+- At cos θ ≥ 0.70, GeoMVP is 2.8 points ahead of Fibonacci (95% CI 2.4 to 3.2) and best in 39 of 40 object classes.
+- With 48.6 cameras it reaches 98% of what a 300-camera Fibonacci sphere covers.
+- Pruning takes the set from 56.9 cameras to 48.6 with no loss at cos θ ≥ 0.70.
 
-Every method is scored by the *same* ray-casting evaluator (Open3D `RaycastingScene`), so
-comparisons are apples-to-apples. A triangle counts as covered at threshold *X* if some camera
-sees it with viewing-angle cosine ≥ *X* (`coverage_cos>=0.00` is plain "any ray hit").
+<p align="center">
+  <img src="assets/figures/fig10_ablation_scatter.png" width="100%" alt="Coverage against mean camera count. GeoMVP sits above the Fibonacci curve at 48.6 cameras and 76.7 percent. Variants with a count-based pruning floor fall below the curve.">
+</p>
 
-## Repository layout
+The pruning floor matters a lot. Our first version measured it by triangle count. It kept only 16.4 cameras, but lost 11.8 points of coverage. Measuring the floor by area fixed that.
 
-```
-geomvp/            core library
-  planner.py            two-stage curvature-seeded NBV planner (CLI + run_pipeline)
-  baseline.py           dual-ring baseline rig
-  compare_methods.py    equal-budget comparison on a single mesh
-experiments/            scripts that produce the paper's results
-  run_study.py          planner variants, ablations and baselines over a dataset
-  run_fixed_budgets.py  Fibonacci / FPS at fixed camera counts
-  batch_compare.py      three-way comparison over many meshes (CSV + Excel)
-  analyze_study.py      paired tests, TOST equivalence, tables and plots
-  summarise.py          per-class aggregation of batch_compare output
-results/                CSVs from the paper's runs (see results/README.md)
-demo/                   interactive Streamlit app + static page builder
-docs/index.html         standalone interactive page (GitHub Pages ready)
-```
+### Limits
 
-## Installation
+- You need the mesh in advance.
+- All tests are on ModelNet40, where 10 of the 400 meshes are watertight. We haven't tried physical scans.
+- We haven't tested curvature seeding against uniform seeding, so we can't say how much it helps.
+- Planning takes about 229 seconds per mesh on a CPU.
 
-Python 3.10+ (developed and tested with 3.11–3.12).
+## What's in this repository
 
-```bash
-git clone https://github.com/adi12-data/GeoMVP.git
-cd GeoMVP
-python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-```
+| Path | Contents |
+|:--|:--|
+| [`poster/`](poster) | The IRIS 2027 poster, ready to print |
+| [`assets/figures/`](assets/figures) | Figures from the poster |
+| [`docs/index.html`](docs/index.html) | Interactive 3D camera plans. Download the file and open it in a browser. Its charts use the numbers in `results/` |
+| [`results/`](results) | Raw numbers from a run on a different set of 400 meshes. See the [note](results/README.md) on how they differ from the paper |
 
-## Quick start (single mesh)
+The planner and the experiment scripts aren't here yet. We'll add them with setup instructions, under the MIT license.
 
-```bash
-# Run the planner and open an Open3D viewer (needs a display)
-python -m geomvp.planner path/to/mesh.off
+## Citation
 
-# Compare dual-ring vs Fibonacci vs two-stage NBV on one mesh (no display needed)
-python -m geomvp.compare_methods demo/samples/torus.ply
+```bibtex
+@misc{kundu2027geomvp,
+  title  = {GeoMVP: Geometry-Guided Model-Based View Planning for 3D Surface Coverage},
+  author = {Chakraborty, Arkaprabha and Kundu, Soumyajoy and Khandelwal, Aditya},
+  year   = {2027},
+  note   = {Accepted for poster presentation at IRIS 2027}
+}
 ```
 
-Supported mesh formats: `.off`, `.obj`, `.stl`, `.ply`. Planner parameters live in the `CONFIG`
-dictionary at the bottom of `geomvp/planner.py`.
+## Contact
 
-## Interactive demo
-
-```bash
-streamlit run demo/app.py
-```
-
-* **Plan cameras on a mesh** — pick a built-in sample or upload your own mesh, adjust the
-  planner settings, and inspect the result in 3D (rotate, zoom, hover cameras).
-* **Explore paper results** — coverage-vs-cameras curves, method comparison bars and a
-  per-class heatmap built from `results/`.
-
-The demo calls the unmodified planner; it only intercepts the desktop viewer window.
-For a no-install version open `docs/index.html` in a browser (regenerate with
-`python demo/build_static_page.py`).
-
-## Reproducing the paper's results
-
-Download ModelNet40 (the experiments used the manifold OFF version) and point `--root` at it.
-The expected layout is `<root>/<class>/<train|test>/*.off`.
-
-```bash
-# 1. Main study: planner variants + baselines, 10 meshes per class (long-running; use --workers)
-python experiments/run_study.py --root /path/to/ModelNet40 --per-class 10 \
-    --sample-mode first --workers 4 --csv-out results/study_full.csv
-
-# 2. Fixed-budget baselines, then summarise against the planner
-python experiments/run_fixed_budgets.py --root /path/to/ModelNet40 --per-class 10 \
-    --sample-mode first --workers 3 --csv-out results/fixed_budgets.csv
-python experiments/run_fixed_budgets.py --summarize results/fixed_budgets.csv \
-    --study-csv results/study_full.csv
-
-# 3. Statistics, tables and plots
-python experiments/analyze_study.py --csv results/study_full.csv --out-dir results
-
-# Optional: three-way comparison across many meshes
-python experiments/batch_compare.py --root /path/to/ModelNet40 --classes all --per-class 3
-```
-
-Seeding ablations: re-run step 1 with `--seed-mode uniform` / `--seed-mode nogrid` and a
-different `--csv-out`, then pass those files to `analyze_study.py` via `--csv-uniform` / `--csv-nogrid`.
-
-Note: FPS, random-sphere, ortho6 and dual_ring_e30 baselines are implemented in
-`experiments/run_study.py` from the definitions in the paper.
-
-
-## License
-
-MIT, see [LICENSE](LICENSE).
+Questions are welcome: open an issue, or write to soumyajoyku1@iisc.ac.in.
